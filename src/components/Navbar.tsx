@@ -16,13 +16,17 @@ const Navbar = () => {
     { title: 'Home', href: '/' },
     { title: 'Features', href: '/#features' },
     { title: 'FAQ', href: '/#faq' },
-    { title: 'Contact', href: '/contact' },
+    { title: 'Blog', href: '/blog' },
   ];
 
   // Check if current route matches the nav link
   const isActive = (path: string) => {
     if (path.startsWith('/#')) {
       return location.pathname === '/' && path.endsWith(location.hash);
+    }
+    // For blog posts, match the parent route
+    if (location.pathname.startsWith('/blog/') && path === '/blog') {
+      return true;
     }
     return location.pathname === path;
   };

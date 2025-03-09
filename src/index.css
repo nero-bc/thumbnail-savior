@@ -100,4 +100,58 @@
   .input-primary {
     @apply block w-full px-4 py-3 text-foreground bg-background rounded-lg border border-border transition duration-200 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent;
   }
+  
+  /* Blog post content styling */
+  .prose {
+    @apply text-foreground;
+  }
+  
+  .prose h2 {
+    @apply text-2xl font-semibold mt-8 mb-4;
+  }
+  
+  .prose h3 {
+    @apply text-xl font-semibold mt-6 mb-3;
+  }
+  
+  .prose h4 {
+    @apply text-lg font-semibold mt-5 mb-2;
+  }
+  
+  .prose p {
+    @apply my-4 leading-relaxed;
+  }
+  
+  .prose ul,
+  .prose ol {
+    @apply my-4 pl-8;
+  }
+  
+  .prose ul {
+    @apply list-disc;
+  }
+  
+  .prose ol {
+    @apply list-decimal;
+  }
+  
+  .prose li {
+    @apply mb-2;
+  }
+  
+  .prose a {
+    @apply text-accent-foreground hover:underline;
+  }
+  
+  .prose blockquote {
+    @apply pl-4 border-l-4 border-accent italic my-6;
+  }
+  
+  .prose img {
+    @apply rounded-lg my-6 mx-auto;
+  }
+  
+  .shadow-glass {
+    box-shadow: 0 4px 20px -2px rgba(0,0,0,0.05);
+  }
 }
