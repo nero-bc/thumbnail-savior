@@ -3,6 +3,9 @@ import DownloadForm from './DownloadForm';
 import GoogleAdsense from './GoogleAdsense';
 
 const Hero = () => {
+  const adsenseClient = import.meta.env.VITE_GOOGLE_ADSENSE_CLIENT || 'ca-pub-XXXXXXXXXXXXXXXX';
+  const horizontalAdSlot = import.meta.env.VITE_GOOGLE_ADSENSE_SLOT_HORIZONTAL || 'XXXXXXXXXX';
+  
   return (
     <section className="pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden" id="download">
       <div className="section-container relative z-10">
@@ -20,8 +23,8 @@ const Hero = () => {
         </div>
 
         <GoogleAdsense 
-          client="ca-pub-XXXXXXXXXXXXXXXX"
-          slot="XXXXXXXXXX"
+          client={adsenseClient}
+          slot={horizontalAdSlot}
           format="auto"
           responsive={true}
         />
