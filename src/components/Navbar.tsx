@@ -49,8 +49,9 @@ const Navbar = () => {
     <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'glass py-3' : 'bg-transparent py-5'}`}>
       <div className="section-container flex justify-between items-center">
         {/* Logo */}
-        <Link to="/" className="flex items-center space-x-2">
-          <span className="text-xl font-display font-bold">ThumbSavior</span>
+        <Link to="/" className="logo-container">
+          <img src="/thumbsavior-icon.png" alt="ThumbSavior Logo" className="logo" />
+          <span className="text-xl font-display font-bold text-red-500">ThumbSavior</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -59,7 +60,7 @@ const Navbar = () => {
             <Link 
               key={link.title} 
               to={link.href} 
-              className={`link text-sm font-medium ${isActive(link.href) ? 'after:scale-x-100' : ''}`}
+              className={`link text-sm font-medium ${isActive(link.href) ? 'text-red-500 after:scale-x-100' : ''}`}
             >
               {link.title}
             </Link>
@@ -79,9 +80,9 @@ const Navbar = () => {
           aria-label="Toggle menu"
         >
           {isOpen ? (
-            <X className="h-6 w-6" />
+            <X className="h-6 w-6 text-red-500" />
           ) : (
-            <Menu className="h-6 w-6" />
+            <Menu className="h-6 w-6 text-red-500" />
           )}
         </button>
       </div>
@@ -99,8 +100,8 @@ const Navbar = () => {
               to={link.href} 
               className={`text-sm font-medium px-4 py-2 rounded-md transition-colors ${
                 isActive(link.href) 
-                  ? 'bg-primary text-primary-foreground' 
-                  : 'hover:bg-primary/50'
+                  ? 'bg-red-500 text-white' 
+                  : 'hover:bg-red-100'
               }`}
               onClick={closeMenu}
             >

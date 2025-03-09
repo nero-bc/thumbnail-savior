@@ -11,6 +11,7 @@ const Index = () => {
   const adsenseClient = import.meta.env.VITE_GOOGLE_ADSENSE_CLIENT || 'ca-pub-XXXXXXXXXXXXXXXX';
   const horizontalAdSlot = import.meta.env.VITE_GOOGLE_ADSENSE_SLOT_HORIZONTAL || 'XXXXXXXXXX';
   const rectangleAdSlot = import.meta.env.VITE_GOOGLE_ADSENSE_SLOT_RECTANGLE || 'XXXXXXXXXX';
+  const popupAdSlot = import.meta.env.VITE_GOOGLE_ADSENSE_SLOT_POPUP || 'XXXXXXXXXX';
 
   useEffect(() => {
     // Scroll to top when page loads
@@ -27,10 +28,18 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
       <main className="flex-grow">
         <Hero />
+        
+        {/* Popup Ad */}
+        <GoogleAdsense 
+          client={adsenseClient}
+          slot={popupAdSlot}
+          adType="popup"
+          showLabel={false}
+        />
         
         {/* Ad between Hero and Features */}
         <div className="section-container my-8">

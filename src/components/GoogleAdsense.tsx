@@ -8,7 +8,8 @@ interface GoogleAdsenseProps {
   responsive?: boolean;
   style?: React.CSSProperties;
   className?: string;
-  adType?: 'banner' | 'inArticle' | 'inFeed' | 'matched-content';
+  adType?: 'banner' | 'inArticle' | 'inFeed' | 'matched-content' | 'popup';
+  showLabel?: boolean;
 }
 
 const GoogleAdsense = ({
@@ -19,6 +20,7 @@ const GoogleAdsense = ({
   style = {},
   className = '',
   adType,
+  showLabel = true,
 }: GoogleAdsenseProps) => {
   useEffect(() => {
     // Push ads to render when component mounts
@@ -41,6 +43,24 @@ const GoogleAdsense = ({
     }
   };
 
+  // For popup ads, use a different structure
+  if (adType === 'popup') {
+    return (
+      <div style={{ display: 'none' }}>
+        <ins
+          className="adsbygoogle"
+          style={{
+            display: 'block',
+          }}
+          data-ad-client={client}
+          data-ad-slot={slot}
+          data-ad-format="popup"
+          data-full-width-responsive="true"
+        ></ins>
+      </div>
+    );
+  }
+
   return (
     <div className={`adsbygoogle-container my-6 text-center ${className}`}>
       <ins
@@ -57,7 +77,7 @@ const GoogleAdsense = ({
         data-full-width-responsive={responsive ? 'true' : 'false'}
         {...(adType && { 'data-ad-type': adType })}
       ></ins>
-      <small className="text-xs text-muted-foreground block mt-1">Advertisement</small>
+      {showLabel && <small className="text-xs text-muted-foreground block mt-1">Advertisement</small>}
     </div>
   );
 };
