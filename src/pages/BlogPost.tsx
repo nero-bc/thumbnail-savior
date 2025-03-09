@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
@@ -13,14 +12,17 @@ const BlogPost = () => {
   const [post, setPost] = useState<BlogPostType | null>(null);
   const [relatedPosts, setRelatedPosts] = useState<BlogPostType[]>([]);
 
+  const adsenseClient = import.meta.env.VITE_GOOGLE_ADSENSE_CLIENT || 'ca-pub-XXXXXXXXXXXXXXXX';
+  const horizontalAdSlot = import.meta.env.VITE_GOOGLE_ADSENSE_SLOT_HORIZONTAL || 'XXXXXXXXXX';
+  const rectangleAdSlot = import.meta.env.VITE_GOOGLE_ADSENSE_SLOT_RECTANGLE || 'XXXXXXXXXX';
+  const inArticleAdSlot = import.meta.env.VITE_GOOGLE_ADSENSE_SLOT_IN_ARTICLE || 'XXXXXXXXXX';
+
   useEffect(() => {
-    // Find the post that matches the slug
     const currentPost = blogPosts.find(post => post.slug === slug);
     
     if (currentPost) {
       setPost(currentPost);
       
-      // Find related posts based on tags (excluding the current post)
       const related = blogPosts
         .filter(p => p.id !== currentPost.id)
         .filter(p => p.tags.some(tag => currentPost.tags.includes(tag)))
@@ -28,16 +30,13 @@ const BlogPost = () => {
       
       setRelatedPosts(related);
       
-      // Update document title and meta description for SEO
       document.title = `${currentPost.title} - ThumbSavior Blog`;
       
-      // Find and update meta description
       const metaDescription = document.querySelector('meta[name="description"]');
       if (metaDescription) {
         metaDescription.setAttribute('content', currentPost.metaDescription);
       }
       
-      // Add meta keywords for SEO
       let metaKeywords = document.querySelector('meta[name="keywords"]');
       if (!metaKeywords) {
         metaKeywords = document.createElement('meta');
@@ -46,11 +45,9 @@ const BlogPost = () => {
       }
       metaKeywords.setAttribute('content', currentPost.metaKeywords.join(', '));
     } else {
-      // Redirect to blog listing if post not found
       navigate('/blog');
     }
     
-    // Scroll to top when post loads
     window.scrollTo(0, 0);
   }, [slug, navigate]);
 
@@ -73,8 +70,17 @@ const BlogPost = () => {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-grow pt-24 pb-20">
+        <div className="section-container mb-8">
+          <GoogleAdsense 
+            client={adsenseClient}
+            slot={horizontalAdSlot}
+            format="auto"
+            responsive={true}
+          />
+        </div>
+        
         <article className="section-container">
-          <div className="max-w-3xl mx-auto mb-12">
+          <div className="max-w-4xl mx-auto mb-12">
             <Link to="/blog" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-colors mb-6">
               <ArrowLeft size={16} className="mr-2" /> Back to Blog
             </Link>
@@ -111,40 +117,45 @@ const BlogPost = () => {
               </div>
             </div>
 
-            {/* Featured image */}
             {post.featuredImage && (
-              <div className="mb-8 rounded-xl overflow-hidden">
+              <div className="mb-8 rounded-xl overflow-hidden shadow-lg">
                 <img 
                   src={post.featuredImage} 
                   alt={post.title}
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto object-cover max-h-[500px]"
+                  loading="eager"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=1200&h=675';
+                    target.alt = 'Fallback image';
+                  }}
                 />
               </div>
             )}
             
-            {/* First ad after introduction */}
             <GoogleAdsense 
-              client="ca-pub-XXXXXXXXXXXXXXXX"
-              slot="XXXXXXXXXX"
-              format="auto"
+              client={adsenseClient}
+              slot={inArticleAdSlot}
+              format="fluid"
               responsive={true}
+              adType="inArticle"
+              className="my-8"
             />
             
-            {/* Blog post content */}
             <div 
-              className="prose prose-lg max-w-none"
+              className="prose prose-lg max-w-none prose-img:rounded-xl prose-img:shadow-md prose-img:mx-auto prose-headings:text-foreground prose-a:text-red-500 prose-a:no-underline hover:prose-a:underline"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
             
-            {/* Second ad before author bio */}
-            <GoogleAdsense 
-              client="ca-pub-XXXXXXXXXXXXXXXX"
-              slot="XXXXXXXXXX"
-              format="auto"
-              responsive={true}
-            />
+            <div className="my-8 flex justify-center">
+              <GoogleAdsense 
+                client={adsenseClient}
+                slot={rectangleAdSlot}
+                format="rectangle"
+                responsive={false}
+              />
+            </div>
             
-            {/* Author bio section */}
             <div className="mt-8 pt-8 border-t border-border">
               <h3 className="text-xl font-semibold mb-4">About the Author</h3>
               <div className="glass rounded-2xl p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 border-red-100">
@@ -161,7 +172,6 @@ const BlogPost = () => {
             </div>
           </div>
           
-          {/* Related posts section */}
           {relatedPosts.length > 0 && (
             <div className="max-w-4xl mx-auto mt-16">
               <h3 className="text-2xl font-semibold mb-8">Related Articles</h3>
@@ -170,14 +180,20 @@ const BlogPost = () => {
                   <Link 
                     key={relatedPost.id} 
                     to={`/blog/${relatedPost.slug}`}
-                    className="yt-card hover:-translate-y-1 transition-transform"
+                    className="glass rounded-xl overflow-hidden hover:-translate-y-1 transition-transform shadow-md"
                   >
                     {relatedPost.featuredImage && (
                       <div className="aspect-video overflow-hidden">
                         <img 
                           src={relatedPost.featuredImage} 
                           alt={relatedPost.title}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover transition-transform hover:scale-105"
+                          loading="lazy"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.src = 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&h=337';
+                            target.alt = 'Fallback image';
+                          }}
                         />
                       </div>
                     )}
@@ -192,11 +208,10 @@ const BlogPost = () => {
                 ))}
               </div>
               
-              {/* Third ad after related posts */}
               <div className="mt-12">
                 <GoogleAdsense 
-                  client="ca-pub-XXXXXXXXXXXXXXXX"
-                  slot="XXXXXXXXXX"
+                  client={adsenseClient}
+                  slot={horizontalAdSlot}
                   format="auto"
                   responsive={true}
                 />
