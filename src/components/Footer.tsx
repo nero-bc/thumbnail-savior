@@ -5,12 +5,12 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-primary py-12 md:py-16">
+    <footer className="bg-gray-50 py-12 md:py-16">
       <div className="section-container">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center space-x-2 mb-4">
-              <span className="text-xl font-display font-bold">ThumbSavior</span>
+              <span className="text-xl font-bold text-red-500">ThumbSavior</span>
             </Link>
             <p className="text-muted-foreground text-sm max-w-xs mb-6">
               The simplest way to download high-quality thumbnails from any YouTube video in just a few seconds.
@@ -18,7 +18,7 @@ const Footer = () => {
             <div className="flex space-x-4">
               <a 
                 href="#" 
-                className="w-9 h-9 rounded-full flex items-center justify-center text-foreground hover:bg-accent/20 transition-colors"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-foreground hover:bg-red-100 transition-colors"
                 aria-label="Twitter"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -27,7 +27,7 @@ const Footer = () => {
               </a>
               <a 
                 href="#" 
-                className="w-9 h-9 rounded-full flex items-center justify-center text-foreground hover:bg-accent/20 transition-colors"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-foreground hover:bg-red-100 transition-colors"
                 aria-label="Facebook"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -36,7 +36,7 @@ const Footer = () => {
               </a>
               <a 
                 href="#" 
-                className="w-9 h-9 rounded-full flex items-center justify-center text-foreground hover:bg-accent/20 transition-colors"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-foreground hover:bg-red-100 transition-colors"
                 aria-label="Instagram"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -49,7 +49,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-medium text-lg mb-4">Content</h4>
+            <h4 className="font-medium text-lg mb-4">Resources</h4>
             <ul className="space-y-3">
               <li>
                 <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -57,7 +57,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <Link to="/#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Features
                 </Link>
               </li>
@@ -66,12 +66,6 @@ const Footer = () => {
                   FAQ
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-medium text-lg mb-4">Legal</h4>
-            <ul className="space-y-3">
               <li>
                 <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Privacy Policy
@@ -80,11 +74,6 @@ const Footer = () => {
               <li>
                 <Link to="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link to="/cookies" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Cookie Policy
                 </Link>
               </li>
             </ul>

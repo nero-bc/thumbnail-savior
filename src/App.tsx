@@ -10,7 +10,9 @@ import Terms from "./pages/Terms";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
+import AdScript from "./components/AdScript";
 
+// Create a query client for React Query
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -18,6 +20,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner position="top-right" />
+      <AdScript />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
